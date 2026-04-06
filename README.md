@@ -1,4 +1,4 @@
-# 🌡️ Warmth Tracker (Socket.io Demo)
+# 🌡️ sva-node (Socket.io Demo)
 
 A real-time, collaborative web application that visualizes "warmth" through user interaction. When any connected user taps or clicks the screen, the background color shifts from a cold blue to a hot red across all active sessions.
 
@@ -21,7 +21,7 @@ Clone this repository (or copy the files) and install the dependencies:
 
 ```bash
 # Navigate to the project folder
-cd warmth-tracker
+cd sva-node
 
 # Install dependencies
 npm install
