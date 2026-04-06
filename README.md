@@ -46,9 +46,9 @@ To let friends on the same Wi-Fi network interact with the app, they'll need you
 ### Step 1: Find your Local IP Address
 
 **On macOS:**
-1. Go to **System Settings > Network**.
-2. Click on your active Wi-Fi connection.
-3. Your IP address is listed under the status (e.g., `192.168.1.15`).
+1. Run `Terminal.app`
+2. Run `ipconfig getifaddr en0`
+3. Your IP address is listed (e.g., `192.168.1.15`).
 
 **On Windows:**
 1. Open the **Command Prompt** (search for `cmd`).
