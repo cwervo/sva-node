@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Warmth Tracker</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: background-color 0.4s ease;
+            font-family: sans-serif;
+            user-select: none;
+            touch-action: manipulation;
+        }
+        h1 { color: white; text-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+        button { margin-top: 20px; padding: 10px 20px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <h1 id="status">Taps: 0/15</h1>
+    <button id="resetBtn">Reset</button>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script>
+        const socket = io();
+        const statusText = document.getElementById('status');
+
+        // Detect taps/clicks on the background
+        document.body.addEventListener('click', (e) => {
+            if (e.target.tagName !== 'BUTTON') {
+                socket.emit('screenTap');
+            }
+        });
+
+        document.getElementById('resetBtn').addEventListener('click', () => {
+            socket.emit('reset');
+        });
+
+        socket.on('updateColor', (count) => {
+            // Calculate Hue: 240 (Blue) down to 0 (Red)
+            const hue = 240 - (count * (240 / 15));
+            document.body.style.backgroundColor = `hsl(${hue}, 70%, 50%)`;
+            statusText.innerText = `Taps: ${count}/15 ${count === 15 ? '🔥' : '❄️'}`;
+        });
+    </script>
+</body>
+</html>
